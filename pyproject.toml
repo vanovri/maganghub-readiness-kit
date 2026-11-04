@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "maganghub-kit"
+version = "0.1.0"
+description = "Day-1 Electrical & Software Engineering Field Kit: IEEE 485 UPS Battery Sizing, Modbus RTU CRC-16 & UART DMA Calculator, and SIAPkerja MagangHub Logbook Automation"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Ardhya Novri Ramadhan, S.T." }
+]
+keywords = [
+  "electrical-engineering",
+  "ups-battery-sizing",
+  "ieee-485",
+  "modbus-rtu",
+  "crc16",
+  "stm32",
+  "esp32",
+  "maganghub",
+  "siapkerja"
+]
+
+[project.urls]
+Repository = "https://github.com/vanovri/maganghub-readiness-kit"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pymupdf>=1.24"
+]
+
+[project.scripts]
+maganghub-kit = "maganghub_kit.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

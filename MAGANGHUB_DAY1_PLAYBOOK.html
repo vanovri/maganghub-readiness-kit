@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>MagangHub Kemnaker / SIAPkerja — Day-1 Engineering &amp; Onboarding Playbook</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.34;
+      color: #111827;
+      background: #ffffff;
+    }
+    .page {
+      width: 100%;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    .header {
+      border-bottom: 2px solid #0f52ba;
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 13.5pt;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+    }
+    .header .sub {
+      margin: 2px 0 0;
+      font-size: 8.2pt;
+      color: #475569;
+      font-weight: 600;
+    }
+    .header .meta {
+      text-align: right;
+      font-size: 7.8pt;
+      color: #334155;
+      font-family: "Consolas", "JetBrains Mono", monospace;
+    }
+    h2 {
+      font-size: 9.6pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0f52ba;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+      margin: 8px 0 5px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+    .box {
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 6px 8px;
+      background: #f8fafc;
+    }
+    .box h3 {
+      margin: 0 0 3px;
+      font-size: 8.6pt;
+      color: #0f172a;
+    }
+    .box p, .box ul {
+      margin: 0;
+      font-size: 7.9pt;
+      color: #334155;
+    }
+    .box ul {
+      padding-left: 13px;
+    }
+    .box li {
+      margin-bottom: 2px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.7pt;
+      margin-bottom: 6px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 5px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .mono {
+      font-family: "Consolas", "JetBrains Mono", monospace;
+      font-size: 7.6pt;
+    }
+    .tag {
+      display: inline-block;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 7pt;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .tag.ok {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .footer {
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.3pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <!-- PAGE 1: 30-60-90 DAY PLAN & LOGBOOK TEMPLATE -->
+  <div class="page">
+    <div class="header">
+      <div>
+        <h1>MAGANGHUB KEMNAKER / SIAPKERJA — DAY-1 ENGINEERING PLAYBOOK</h1>
+        <div class="sub">Ardhya Novri Ramadhan, S.T. · S1 Teknik Elektro Universitas Diponegoro (IPK 3.43/4.00)</div>
+      </div>
+      <div class="meta">
+        <div>Jalur 1: Teknik, Perangkat Keras</div>
+        <div>Jalur 2: Teknik, Perangkat Lunak</div>
+      </div>
+    </div>
+
+    <h2>1. Peta Jalan Onboarding &amp; Target Kinerja 30–60–90 Hari</h2>
+    <div class="grid-3">
+      <div class="box">
+        <h3>Hari 1–30: Foundation &amp; K3</h3>
+        <ul>
+          <li><strong>Induksi K3 &amp; LOTO:</strong> Kepatuhan penuh PUIL 2020, APD, dan SOP ruang panel/gardu.</li>
+          <li><strong>Pemetaan Sistem:</strong> Audit Single-Line Diagram (SLD), kapasitas UPS/Rectifier, &amp; register Modbus RTU.</li>
+          <li><strong>Baseline Diagnostik:</strong> Pengukuran float voltage blok baterai VRLA &amp; integritas komunikasi sensor.</li>
+          <li><strong>Deliverable:</strong> Peta Arsitektur &amp; Logbook Minggu 1–4 (Skor Kualitas &ge; 95/100).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Hari 31–60: Guided Execution</h3>
+        <ul>
+          <li><strong>Keandalan Perangkat Keras:</strong> Kalibrasi node STM32/ESP32 &amp; terminasi RS-485 (packet loss &lt; 0.1%).</li>
+          <li><strong>Evaluasi Proteksi &amp; Daya:</strong> Analisis koordinasi OCR/GFR &amp; kurva otonomi baterai IEEE 485.</li>
+          <li><strong>Otomasi Perangkat Lunak:</strong> Skrip Python validasi telemetri &amp; generator laporan otomatis (MD/CSV).</li>
+          <li><strong>Deliverable:</strong> Workbench Kalkulator Lapangan &amp; Mid-Term Review (Efisiensi waktu &ge; 40%).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Hari 61–90: Capstone &amp; Handover</h3>
+        <ul>
+          <li><strong>Optimasi Sistem:</strong> Rekomendasi peningkatan keandalan UPS/telemetri berbasis data historis.</li>
+          <li><strong>Standardisasi QA:</strong> Pengujian otomatis (<span class="mono">pytest</span> 100% pass) &amp; dokumentasi Runbook/SOP.</li>
+          <li><strong>Serah Terima Teknis:</strong> Penyerahan source code luring, skema kabel, &amp; laporan akhir MagangHub.</li>
+          <li><strong>Deliverable:</strong> Capstone Project Report &amp; Evaluasi Akhir Mentor ("Sangat Baik").</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>2. Standar Logbook Aktivitas Harian &amp; Mingguan SIAPkerja Kemnaker (Minggu 1)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:8%">Hari</th>
+          <th style="width:15%">Jalur Kompetensi</th>
+          <th style="width:27%">Uraian Kegiatan Teknis</th>
+          <th style="width:18%">Kompetensi Diterapkan</th>
+          <th style="width:17%">Output / Bukti Kerja</th>
+          <th style="width:15%">Kendala &amp; Solusi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><strong>H-1</strong><br>8.0 Jam</td>
+          <td>Teknik, Perangkat Keras</td>
+          <td>Induksi K3 kelistrikan (LOTO), orientasi SLD distribusi daya, serta inspeksi visual &amp; pengukuran tegangan float UPS 30 kVA &amp; baterai VRLA 384 VDC.</td>
+          <td>K3 Kelistrikan (PUIL 2020); Inspeksi UPS &amp; Rectifier; Analisis SLD</td>
+          <td>Checklist Harian UPS-01 (Bus DC 432.0 V float, beban 24.0 kW) &amp; peta titik ukur.</td>
+          <td>Label baterai #14–#18 pudar &rarr; Penomoran ulang label tahan panas sesuai SLD.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H-2</strong><br>8.0 Jam</td>
+          <td>Teknik, Perangkat Keras</td>
+          <td>Pengujian komunikasi serial RS-485 Modbus RTU antara power meter Schneider PM5350 dan gateway STM32/ESP32 pada 19200 bps (8E1) &amp; verifikasi CRC-16.</td>
+          <td>Akuisisi Modbus RTU; Embedded Telemetry; Analisis Protokol</td>
+          <td>Tabel paket hex (FC 0x03) dengan 0% packet loss selama 1.000 siklus polling.</td>
+          <td>Refleksi sinyal kabel 80 m &rarr; Pasang resistor terminasi 120 &Omega; di ujung bus.</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H-3</strong><br>8.0 Jam</td>
+          <td>Teknik, Perangkat Keras</td>
+          <td>Evaluasi kurva koordinasi rele proteksi arus lebih (OCR/GFR) dan perhitungan kapasitas otonomi baterai cadangan menggunakan standar IEEE 485.</td>
+          <td>Koordinasi Proteksi; Sizing Baterai IEEE 485; Keandalan Daya</td>
+          <td>Lembar kalkulasi otonomi baterai &amp; kurva koordinasi waktu-arus terverifikasi.</td>
+          <td>Aging factor belum tercantum &rarr; Mengacu standar IEEE 485 (1.25x &amp; DoD 80%).</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H-4</strong><br>8.0 Jam</td>
+          <td>Teknik, Perangkat Lunak</td>
+          <td>Mengembangkan modul Python otomatis untuk validasi integritas payload telemetri (CRC-16/CRC-32) dan pembersihan derau sinyal sebelum penyimpanan DB.</td>
+          <td>Otomasi Python; Validasi CRC/Schema; Pipeline Telemetri</td>
+          <td>Modul <span class="mono">telemetry_validator.py</span> + unit test <span class="mono">pytest</span> 100% lulus.</td>
+          <td>Timestamp sensor campuran UTC/WIB &rarr; Normalisasi ISO-8601 (UTC+07:00).</td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>H-5</strong><br>8.0 Jam</td>
+          <td>Teknik, Perangkat Lunak</td>
+          <td>Membangun aplikasi Web Workbench offline-first &amp; generator laporan mingguan otomatis (Markdown/CSV/PDF) untuk efisiensi rekapitulasi tim pemeliharaan.</td>
+          <td>Rekayasa Web Luring; Otomasi Pelaporan; Quality Assurance</td>
+          <td>Workbench <span class="mono">web/index.html</span> &amp; bundel laporan mingguan SIAPkerja.</td>
+          <td>Ruang panel tanpa akses internet &rarr; Arsitektur mandiri tanpa CDN eksternal.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="footer">
+      <span>MagangHub Kemnaker / SIAPkerja Engineering Readiness Kit — Ardhya Novri Ramadhan, S.T.</span>
+      <span>Halaman 1 dari 2</span>
+    </div>
+  </div>
+
+  <!-- PAGE 2: FIELD ENGINEERING CALCULATORS & PM CHECKLIST -->
+  <div class="page page-break">
+    <div class="header">
+      <div>
+        <h1>REFERENSI CEPAT KALKULATOR LAPANGAN &amp; CHECKLIST INSPEKSI PM</h1>
+        <div class="sub">Rumus Deterministik UPS/Baterai (IEEE 485), Protokol Modbus RTU / UART, &amp; Daftar Periksa Kesiapan Hari Pertama</div>
+      </div>
+      <div class="meta">
+        <div>Paket CLI: <span class="mono">maganghub-kit</span></div>
+        <div>Verifikasi: <span class="mono">pytest 100% pass</span></div>
+      </div>
+    </div>
+
+    <h2>3. Kalkulator Teknis Lapangan (UPS Autonomy &amp; Modbus RTU / UART Timing)</h2>
+    <div class="grid-2">
+      <div class="box">
+        <h3>A. Sizing &amp; Otonomi UPS / Bank Baterai (IEEE 485)</h3>
+        <ul>
+          <li><strong>Daya Aktif &amp; Input DC:</strong> <span class="mono">P_kW = S_kVA &times; PF</span> ; <span class="mono">P_DC = P_kW / &eta;_inv</span></li>
+          <li><strong>Arus Discharge Bus DC:</strong> <span class="mono">I_DC = (P_DC &times; 1000) / V_DC</span></li>
+          <li><strong>Otonomi Koreksi Peukert (Basis C10):</strong><br>
+            <span class="mono">I_ref = (Ah_total &times; DoD) / 10</span> &rarr; <span class="mono">T_jam = 10 &times; (I_ref / I_DC)^k</span></li>
+          <li><strong>Contoh Benchmark Lapangan (UPS 30 kVA):</strong><br>
+            Beban 30 kVA (PF 0.85, &eta; 0.92) &rarr; <span class="mono">P_akt = 25.50 kW</span>, <span class="mono">P_DC = 27.72 kW</span>.<br>
+            Pada bus <span class="mono">384 VDC</span> (32 blok &times; 12V), arus <span class="mono">I_DC = 72.18 A</span>.<br>
+            Dengan 2 string paralel @ 100 Ah (<span class="mono">200 Ah total</span>, DoD 80%, k=1.10):<br>
+            Energi usable = <span class="mono">61.44 kWh</span>; Estimasi otonomi = <strong>125.7 Menit</strong> (<span class="tag ok">ADEQUATE &ge; 60 mnt</span>).</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>B. Komunikasi Serial RS-485 Modbus RTU &amp; Timing UART</h3>
+        <ul>
+          <li><strong>Waktu 1 Karakter (11 bit: 1 Start, 8 Data, 1 Parity, 1 Stop):</strong><br>
+            <span class="mono">T_char (ms) = (11 &times; 1000) / BaudRate</span></li>
+          <li><strong>Jeda Diam Antar-Frame (Silent Interval T3.5):</strong><br>
+            Baud &le; 19200 bps: <span class="mono">T3.5 = 3.5 &times; T_char</span> | Baud &gt; 19200 bps: <span class="mono">T3.5 = 1.750 ms</span></li>
+          <li><strong>Contoh Benchmark Polling (19200 bps, 4 Slave):</strong><br>
+            <span class="mono">T_char = 0.5729 ms</span>, <span class="mono">T3.5 = 2.0052 ms</span>. Query 8 byte (<span class="mono">4.58 ms</span>) + Turnaround (<span class="mono">5.0 ms</span>) + Response 9 byte (<span class="mono">5.16 ms</span>) + 2&times;T3.5 = <strong>18.75 ms / slave</strong>.<br>
+            Siklus 4 slave = <strong>75.0 ms</strong> (Max <strong>13.33 siklus/detik</strong>; DMA Buffer: <strong>64 Byte</strong>).</li>
+          <li><strong>Benchmark CRC-16 (Polinom 0xA001, Init 0xFFFF):</strong><br>
+            Payload <span class="mono">01 03 00 00 00 02</span> &rarr; Register <span class="mono">0x0BC4</span> &rarr; Wire Order: <strong><span class="mono">C4 0B</span></strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>4. Daftar Periksa Pemeliharaan Preventif (PM) &amp; Quality Assurance Hari Pertama</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%">Kode ID</th>
+          <th style="width:16%">Domain Teknis</th>
+          <th style="width:33%">Parameter Pemeriksaan Lapangan</th>
+          <th style="width:15%">Standar Acuan</th>
+          <th style="width:18%">Kriteria Keberterimaan</th>
+          <th style="width:8%">Prioritas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="mono"><strong>PM-UPS-01</strong></td>
+          <td>Substation / UPS</td>
+          <td>Verifikasi suhu ruang baterai, fungsi exhaust fan, dan kelengkapan APD/LOTO.</td>
+          <td class="mono">IEEE 485 / PUIL</td>
+          <td>Suhu &le; 25 &deg;C, RH &lt; 70%</td>
+          <td><span class="tag">CRITICAL</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-UPS-02</strong></td>
+          <td>Substation / UPS</td>
+          <td>Inspeksi visual &amp; termal blok VRLA dari keretakan, korosi terminal, &amp; hotspot.</td>
+          <td class="mono">IEEE 1188</td>
+          <td>&Delta;T konektor &lt; 3 &deg;C thd ambient</td>
+          <td><span class="tag">CRITICAL</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-UPS-03</strong></td>
+          <td>Substation / UPS</td>
+          <td>Pencatatan tegangan float bus DC, arus ripple DC, &amp; persentase beban kVA/kW.</td>
+          <td class="mono">IEC 62040-3</td>
+          <td>13.5–13.65 V/blok; beban &lt; 80%</td>
+          <td><span class="tag ok">MAJOR</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-UPS-04</strong></td>
+          <td>Substation / UPS</td>
+          <td>Pemeriksaan LED sehat rele proteksi OCR/GFR dan suplai DC tripping coil.</td>
+          <td class="mono">SPLN / IEC 60255</td>
+          <td>Suplai 110/24 VDC &plusmn; 5%</td>
+          <td><span class="tag">CRITICAL</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-IOT-01</strong></td>
+          <td>IoT Sensor Node</td>
+          <td>Pengukuran tegangan rail 3.3V/5.0V dan ripple buck converter pada MCU STM32/ESP32.</td>
+          <td class="mono">IPC-A-610</td>
+          <td>3.30V &plusmn; 2%, ripple &lt; 50 mVpp</td>
+          <td><span class="tag">CRITICAL</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-IOT-02</strong></td>
+          <td>IoT Sensor Node</td>
+          <td>Pengujian sinyal diferensial RS-485 (A-B), resistor terminasi 120 &Omega;, &amp; CRC-16 error.</td>
+          <td class="mono">TIA/EIA-485-A</td>
+          <td>|V_AB| &ge; 200 mV, error &lt; 0.1%</td>
+          <td><span class="tag ok">MAJOR</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-IOT-03</strong></td>
+          <td>IoT Sensor Node</td>
+          <td>Kalibrasi pembacaan ADC sensor terhadap alat ukur referensi &amp; uji Watchdog Timer.</td>
+          <td class="mono">ISO/IEC 17025 QA</td>
+          <td>Deviasi &lt; 1.5% FS; WDT &lt; 5 dtk</td>
+          <td><span class="tag ok">MAJOR</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-SW-01</strong></td>
+          <td>Software QA</td>
+          <td>Eksekusi automated test suite (<span class="mono">pytest</span>) pada modul kalkulator &amp; validator logbook.</td>
+          <td class="mono">IEEE 829</td>
+          <td>100% unit tests lulus</td>
+          <td><span class="tag">CRITICAL</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-SW-02</strong></td>
+          <td>Software QA</td>
+          <td>Validasi skema payload telemetri, penanganan byte korup, &amp; normalisasi zona waktu WIB.</td>
+          <td class="mono">OWASP Input QA</td>
+          <td>Zero unhandled exception</td>
+          <td><span class="tag ok">MAJOR</span></td>
+        </tr>
+        <tr>
+          <td class="mono"><strong>PM-SW-03</strong></td>
+          <td>Software QA</td>
+          <td>Verifikasi operasional dashboard offline-first &amp; ekspor laporan Markdown/CSV.</td>
+          <td class="mono">SOP Rekayasa SW</td>
+          <td>Waktu muat &lt; 100 ms luring</td>
+          <td><span class="tag ok">MINOR</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Referensi Perintah Cepat CLI (<span class="mono">src/maganghub_kit</span>)</h2>
+    <div class="box mono">
+      <div># 1. Ekspor Logbook Mingguan SIAPkerja (Markdown / CSV / JSON)</div>
+      <div>C:\Python314\python.exe -m maganghub_kit.cli logbook --track all --format markdown</div>
+      <div># 2. Kalkulasi Otonomi UPS 30 kVA (384 VDC, 2x 100 Ah, Target 60 Menit)</div>
+      <div>C:\Python314\python.exe -m maganghub_kit.cli ups --kva 30 --pf 0.85 --eff 0.92 --vdc 384 --ah 100 --strings 2 --target-min 60</div>
+      <div># 3. Kalkulasi &amp; Verifikasi Frame Modbus RTU CRC-16 / Timing UART 19200 bps</div>
+      <div>C:\Python314\python.exe -m maganghub_kit.cli modbus --hex "01 03 00 00 00 02" --verify-frame "01 03 00 00 00 02 C4 0B" --baud 19200</div>
+    </div>
+
+    <div class="footer">
+      <span>Disusun untuk Kesiapan Hari Pertama MagangHub Kemnaker — Ardhya Novri Ramadhan, S.T.</span>
+      <span>Halaman 2 dari 2</span>
+    </div>
+  </div>
+</body>
+</html>
