@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+
 import pytest
 
 from maganghub_kit.cli import main as cli_main
@@ -17,7 +18,6 @@ from maganghub_kit.field_calculators import (
 )
 from maganghub_kit.logbook import (
     VALID_TRACKS,
-    LogbookEntry,
     compile_weekly_summary,
     export_logbook_csv,
     export_logbook_markdown,
@@ -206,8 +206,8 @@ def test_cli_subcommands_end_to_end(capsys):
 
 
 def test_web_workbench_and_playbook_pdf_artifacts_exist():
+    import re
     from pathlib import Path
-    import pymupdf
 
     root = Path(__file__).resolve().parent.parent
     web_html = root / "web" / "index.html"
@@ -218,6 +218,15 @@ def test_web_workbench_and_playbook_pdf_artifacts_exist():
     assert playbook_html.is_file() and playbook_html.stat().st_size > 3000
     assert playbook_pdf.is_file() and playbook_pdf.stat().st_size > 10000
 
-    with pymupdf.open(playbook_pdf) as doc:
-        assert 1 <= len(doc) <= 2
+    try:
+        import pymupdf  # type: ignore[import-not-found]
+    except ModuleNotFoundError:
+        pdf_bytes = playbook_pdf.read_bytes()
+        assert pdf_bytes.startswith(b"%PDF-")
+        assert b"%%EOF" in pdf_bytes[-1024:]
+        page_count = len(re.findall(rb"/Type\s*/Page\b", pdf_bytes))
+        assert 1 <= page_count <= 2
+    else:
+        with pymupdf.open(playbook_pdf) as doc:
+            assert 1 <= len(doc) <= 2
 
