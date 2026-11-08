@@ -4,7 +4,7 @@
 
 | Attribute | Value |
 | :--- | :--- |
-| **Repository Path** | `C:\Users\ardhy\.gemini\antigravity\scratch\maganghub-readiness-kit` |
+| **Repository Path** | `.` |
 | **Original Branch & Base Commit** | `main` (`5edfeb9` — *feat: release MagangHub Day-1 Electrical & Software Engineering Field Kit (v0.1.0)*) |
 | **Pre-Refactor Stash Snapshot** | `stash@{0}: On main: pre-refactor-backup-snapshot` (safely preserved untracked working files prior to branching) |
 | **Refactoring Branch** | `codex/auto-refactor-and-tests` |

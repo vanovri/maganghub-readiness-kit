@@ -165,14 +165,26 @@ class TestUPSAutonomyCharacterizationAndAdversarial:
 class TestIDMTRelayGradingAndAsymptote:
     """Tests for IEC 60255-151 IDMT overcurrent relay trip curves and coordination margins."""
 
+    # Pre-calculated IEC 60255-151 standard reference trip times (in seconds)
+    IEC_60255_151_REFERENCE_TABLE: tuple[tuple[str, float, float, float], ...] = (
+        ("standard_inverse", 2.0, 1.00, 10.0291),
+        ("standard_inverse", 5.0, 0.10, 0.4280),
+        ("standard_inverse", 10.0, 1.00, 2.9706),
+        ("standard_inverse", 20.0, 0.50, 1.1337),
+        ("very_inverse", 2.0, 1.00, 13.5000),
+        ("very_inverse", 5.0, 0.20, 0.6750),
+        ("very_inverse", 10.0, 1.00, 1.5000),
+        ("extremely_inverse", 2.0, 1.00, 26.6667),
+        ("extremely_inverse", 4.0, 0.15, 0.8000),
+        ("extremely_inverse", 10.0, 1.00, 0.8081),
+        ("long_time_inverse", 2.0, 1.00, 120.0000),
+        ("long_time_inverse", 3.0, 0.25, 15.0000),
+        ("long_time_inverse", 10.0, 0.50, 6.6667),
+    )
+
     @pytest.mark.parametrize(
         ("curve", "psm", "tms", "expected_s"),
-        [
-            ("standard_inverse", 5.0, 0.10, round(0.10 * (0.14 / (5.0**0.02 - 1.0)), 4)),
-            ("very_inverse", 5.0, 0.20, round(0.20 * (13.5 / (5.0 - 1.0)), 4)),
-            ("extremely_inverse", 4.0, 0.15, round(0.15 * (80.0 / (16.0 - 1.0)), 4)),
-            ("long_time_inverse", 3.0, 0.25, round(0.25 * (120.0 / (3.0 - 1.0)), 4)),
-        ],
+        IEC_60255_151_REFERENCE_TABLE,
     )
     def test_idmt_all_four_iec_curves_analytical_accuracy(
         self, curve: str, psm: float, tms: float, expected_s: float
@@ -591,10 +603,11 @@ class TestCLISubcommandsAndErrorResilience:
         relay_err = json.loads(capsys.readouterr().err)
         assert "pickup_multiple" in relay_err["error"]
 
-        # Exercise defensive unknown command branch
-        monkeypatch.setattr(
-            cli_module,
-            "build_parser",
-            lambda: type("FakeParser", (), {"parse_args": staticmethod(lambda _a: argparse.Namespace(command="nonexistent"))})(),
-        )
-        assert cli_main([]) == 1
+        # Real argparse rejects unknown subcommand with SystemExit(2)
+        with pytest.raises(SystemExit) as exc_info:
+            cli_main(["nonexistent"])
+        assert exc_info.value.code == 2
+
+        # Exercise defensive unmapped command dispatch branch using the real parser
+        monkeypatch.delitem(cli_module._COMMAND_HANDLERS, "checklist")
+        assert cli_main(["checklist"]) == 1
