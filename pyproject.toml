@@ -30,6 +30,7 @@ Repository = "https://github.com/vanovri/maganghub-readiness-kit"
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",
+  "hypothesis>=6.0",
   "pymupdf>=1.24"
 ]
 

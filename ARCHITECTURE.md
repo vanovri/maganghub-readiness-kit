@@ -53,7 +53,7 @@ participant U as Engineer / CI
 | `src/maganghub_kit/logbook.py` | Frozen `LogbookEntry`, safe mapping coercion, 100-point SIAPkerja rubric validator, K3/authority `audit_logbook_claims()`, single-pass weekly aggregator (O(N) entries), sanitized Markdown/CSV/JSON exporters, and 30-60-90 onboarding planner. |
 | `src/maganghub_kit/cli.py` | 7-subcommand `argparse` router (`logbook`, `onboarding`, `ups`, `relay`, `modbus`, `mcu`, `checklist`) with structured JSON stderr diagnostics and exit codes. |
 | `web/index.html` | Zero-CDN offline-first single-file web workbench with dark/light `localStorage` theme sync, live UPS/Modbus calculators, PM checklist tracker, and `.md`/`.csv` Blob exports. |
-| `tests/` | `test_maganghub_kit.py` and `test_characterization_and_edges.py` covering domain math, K3 claim boundaries, CLI subcommands, and edge inputs. |
+| `tests/` | Unit and CLI checks cover domain math, claim boundaries and edge inputs. `test_properties.py` uses Hypothesis with independent CRC oracles, monotonicity and export-escaping properties. |
 
 ## 4. State Management & Failure Handling
 
@@ -62,12 +62,12 @@ Python calculators and validators are pure and stateless, returning `frozen=True
 ## 5. Verification Commands
 
 ```powershell
-Set-Location '.'
-& 'C:\Python314\python.exe' -m pytest -q
+python -m pip install -e ".[dev]"
+python -m pytest -q -p no:cacheprovider tests
 ```
 
 ## 6. Integration Boundaries
 
-100% offline stdlib Python + standalone HTML/CSS/JS; zero external network, CDN, or live portal submission dependencies.
+The application runtime uses Python's standard library and standalone HTML/CSS/JS. Development tests add pytest, Hypothesis and optional document tooling. The 9 November audit passed 112 tests, including the property suite. Tests do not submit a live portal form.
 
 The calculations are planning aids. Source labels referencing IEEE/IEC methods do not establish certified field validation or standards compliance. Browser scoring currently differs from the Python rubric; see TECH_DEBT.md.
