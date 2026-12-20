@@ -42,6 +42,7 @@ from maganghub_kit.logbook import (
     audit_logbook_claims,
     compile_weekly_summary,
     export_logbook_json,
+    export_logbook_csv,
     export_logbook_markdown,
     generate_onboarding_plan,
     generate_sample_daily_entries,
@@ -492,6 +493,16 @@ class TestChecklistLogbookAndClaimAuditing:
         }
         assert len(flagged.warnings) == 5
         assert "UNSUPERVISED_HV_SWITCHING" in caplog.text
+
+    def test_logbook_exports_keep_user_text_literal(self) -> None:
+        entry = dataclasses.replace(generate_sample_daily_entries()[0],
+                                    uraian_kegiatan=" =2+2", kompetensi_teknis=["<b>Meter</b>"])
+        row = next(csv.DictReader(io.StringIO(export_logbook_csv([entry]))))
+        assert row["Uraian_Kegiatan"] == "' =2+2"
+        assert row["Kompetensi_Teknis_yang_Diterapkan"] == "<b>Meter</b>"
+        report = export_logbook_markdown([entry])
+        assert "<b>" not in report
+        assert "&lt;b&gt;Meter&lt;/b&gt;" in report
 
     def test_markdown_pipe_escaping_and_tmp_path_utf8_exports(self, tmp_path: Path) -> None:
         entry = LogbookEntry(

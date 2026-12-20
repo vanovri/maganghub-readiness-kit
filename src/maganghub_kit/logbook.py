@@ -9,6 +9,7 @@ Ardhya Novri Ramadhan, S.T. across SIAPkerja Kemnaker verified tracks:
 from __future__ import annotations
 
 import csv
+import html
 import io
 import json
 import logging
@@ -652,8 +653,15 @@ def compile_weekly_summary(
 
 
 def _sanitize_markdown_cell(value: str) -> str:
-    """Collapse embedded newlines and escape pipe characters to protect Markdown table structure."""
-    return " ".join(str(value).splitlines()).replace("|", "\\|").strip()
+    """Keep user text literal inside a Markdown table or summary."""
+    text = html.escape(" ".join(str(value).splitlines()).strip(), quote=False)
+    return re.sub(r"([\\|*_!`\[\]])", r"\\\1", text)
+
+
+def _csv_cell(value: str | int | float) -> str | int | float:
+    if isinstance(value, str) and value.lstrip().startswith(tuple("=+@-＝＋＠－")):
+        return "'" + value
+    return value
 
 
 def export_logbook_markdown(
@@ -666,8 +674,8 @@ def export_logbook_markdown(
     lines = [
         f"# LOGBOOK AKTIVITAS MAGANGHUB KEMNAKER (MINGGU KE-{summary['week_number']})",
         "",
-        f"- **Nama Peserta**: {intern_name} (S1 Teknik Elektro UNDIP — IPK 3.43/4.00)",
-        f"- **Jalur Kompetensi SIAPkerja**: {', '.join(summary['tracks_covered']) or '-'}",
+        f"- **Nama Peserta**: {_sanitize_markdown_cell(intern_name)} (S1 Teknik Elektro UNDIP — IPK 3.43/4.00)",
+        f"- **Jalur Kompetensi SIAPkerja**: {_sanitize_markdown_cell(', '.join(summary['tracks_covered']) or '-')}",
         f"- **Total Hari & Jam Kerja**: {summary['total_days']} Hari ({summary['total_hours']} Jam)",
         f"- **Skor Kualitas Logbook Rata-Rata**: {summary['average_quality_score']} / 100",
         (
@@ -683,7 +691,7 @@ def export_logbook_markdown(
 
     for e in entries:
         komp_str = _sanitize_markdown_cell("; ".join(e.kompetensi_teknis))
-        verif_str = _sanitize_markdown_cell(f"**{e.verifikasi_mentor}** ({e.nama_mentor})")
+        verif_str = f"**{_sanitize_markdown_cell(e.verifikasi_mentor)}** ({_sanitize_markdown_cell(e.nama_mentor)})"
         lines.append(
             f"| H-{e.hari_ke} | {_sanitize_markdown_cell(e.tanggal)} | "
             f"{_sanitize_markdown_cell(e.jalur_kompetensi)} | {_sanitize_markdown_cell(e.uraian_kegiatan)} | "
@@ -693,7 +701,7 @@ def export_logbook_markdown(
 
     lines.extend(["", "## Ringkasan Kompetensi Teknis Minggu Ini", ""])
     for idx, comp in enumerate(summary["unique_competencies"], start=1):
-        lines.append(f"{idx}. {comp}")
+        lines.append(f"{idx}. {_sanitize_markdown_cell(comp)}")
 
     return "\n".join(lines) + "\n"
 
@@ -719,7 +727,7 @@ def export_logbook_csv(entries: Sequence[LogbookEntry]) -> str:
     )
     for e in entries:
         writer.writerow(
-            [
+            _csv_cell(value) for value in (
                 e.hari_ke,
                 e.tanggal,
                 e.jalur_kompetensi,
@@ -731,7 +739,7 @@ def export_logbook_csv(entries: Sequence[LogbookEntry]) -> str:
                 e.verifikasi_mentor,
                 e.nama_mentor,
                 e.catatan_mentor,
-            ]
+            )
         )
     return output.getvalue()
 

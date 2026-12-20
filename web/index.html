@@ -790,6 +790,20 @@
       return score;
     }
 
+    function escapeHtmlText(value) {
+      return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
+
+    function markdownCell(value) {
+      return escapeHtmlText(value).replace(/[\r\n]+/g, ' ').replace(/[\\|*_!`[\]]/g, '\\$&');
+    }
+
+    function csvCell(value) {
+      const text = String(value);
+      const literal = typeof value === 'string' && /^\s*[=+@\-＝＋＠－]/u.test(text) ? "'" + text : text;
+      return '"' + literal.replaceAll('"', '""') + '"';
+    }
+
     function renderLogbook() {
       const tbody = document.getElementById('logbookTableBody');
       tbody.innerHTML = '';
@@ -805,13 +819,13 @@
 
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <th>H-${e.hari_ke}<br><span style="font-weight:400;color:var(--muted)">${e.tanggal} (${e.durasi_jam}j)</span></th>
-          <td><span class="badge">${e.jalur_kompetensi}</span></td>
-          <td>${e.uraian_kegiatan}</td>
-          <td>${e.kompetensi_teknis.join('; ')}</td>
-          <td>${e.output_bukti_kerja}</td>
-          <td>${e.kendala_solusi}</td>
-          <td><span class="badge ok">${e.verifikasi_mentor}</span><br><small class="mono">Skor: ${sc}/100</small></td>
+          <th>H-${e.hari_ke}<br><span style="font-weight:400;color:var(--muted)">${escapeHtmlText(e.tanggal)} (${e.durasi_jam}j)</span></th>
+          <td><span class="badge">${escapeHtmlText(e.jalur_kompetensi)}</span></td>
+          <td>${escapeHtmlText(e.uraian_kegiatan)}</td>
+          <td>${escapeHtmlText(e.kompetensi_teknis.join('; '))}</td>
+          <td>${escapeHtmlText(e.output_bukti_kerja)}</td>
+          <td>${escapeHtmlText(e.kendala_solusi)}</td>
+          <td><span class="badge ok">${escapeHtmlText(e.verifikasi_mentor)}</span><br><small class="mono">Skor: ${sc}/100</small></td>
         `;
         tbody.appendChild(tr);
       });
@@ -862,7 +876,9 @@
         "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |"
       ];
       logbookEntries.forEach((e) => {
-        lines.push(`| H-${e.hari_ke} | ${e.tanggal} | ${e.jalur_kompetensi} | ${e.uraian_kegiatan} | ${e.kompetensi_teknis.join('; ')} | ${e.output_bukti_kerja} | ${e.kendala_solusi} | ${e.verifikasi_mentor} |`);
+        const fields = [`H-${e.hari_ke}`, e.tanggal, e.jalur_kompetensi, e.uraian_kegiatan,
+          e.kompetensi_teknis.join('; '), e.output_bukti_kerja, e.kendala_solusi, e.verifikasi_mentor];
+        lines.push('| ' + fields.map(markdownCell).join(' | ') + ' |');
       });
       downloadBlob('MAGANGHUB_LOGBOOK_MINGGUAN.md', lines.join('\n'), 'text/markdown;charset=utf-8');
     });
@@ -874,7 +890,7 @@
         const vals = [
           e.hari_ke, e.tanggal, e.jalur_kompetensi, e.durasi_jam,
           e.uraian_kegiatan, e.kompetensi_teknis.join('; '), e.output_bukti_kerja, e.kendala_solusi, e.verifikasi_mentor
-        ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
+        ].map(csvCell);
         rows.push(vals.join(','));
       });
       downloadBlob('MAGANGHUB_LOGBOOK_SIAPKERJA.csv', rows.join('\n'), 'text/csv;charset=utf-8');
