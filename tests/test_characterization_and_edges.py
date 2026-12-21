@@ -511,9 +511,20 @@ class TestChecklistLogbookAndClaimAuditing:
         assert "<b>" not in report
         assert "&lt;b&gt;Meter&lt;/b&gt;" in report
 
+    @pytest.mark.parametrize("field", ["jalur_kompetensi", "verifikasi_mentor", "nama_mentor"])
+    def test_logbook_markdown_escapes_track_and_mentor_fields(self, field: str) -> None:
+        entry = dataclasses.replace(generate_sample_daily_entries()[0], **{field: r"<i>a_b!`c`\d</i>"})
+        report = export_logbook_markdown([entry])
+        assert "<i>" not in report
+        assert r"&lt;i&gt;a\_b\!\`c\`\\d&lt;/i&gt;" in report
+
+    def test_logbook_markdown_escapes_intern_name(self) -> None:
+        report = export_logbook_markdown(generate_sample_daily_entries()[:1], intern_name="<i>Peserta</i>")
+        assert "**Nama Peserta**: &lt;i&gt;Peserta&lt;/i&gt;" in report
+
     @pytest.mark.parametrize(
         "formula",
-        ["=1+1", "+1+1", "@SUM(A1:A2)", "-1+1", "＝1+1", " \t=1+1"],
+        ["=1+1", "+1+1", "@SUM(A1:A2)", "-1+1", "＝1+1", "＋1+1", "＠SUM(A1:A2)", "－1+1", " \t=1+1"],
     )
     def test_logbook_csv_export_prefixes_formula_like_user_text(self, formula: str) -> None:
         entry = dataclasses.replace(
