@@ -56,8 +56,10 @@ maganghub-readiness-kit/
 │       ├── logbook.py            # Daily/Weekly SIAPkerja Logbook Generator, 100-Pt Validator & 30-60-90 Planner
 │       ├── field_calculators.py  # IEEE 485 UPS Sizing, Modbus RTU CRC-16/32 & UART Timing, and PM Checklists
 │       └── cli.py                # Unified CLI entrypoint (`maganghub-kit`)
-├── tests/
-│   └── test_maganghub_kit.py     # Automated pytest unit test suite (10/10 PASS)
+├── tests/                        # Unit, edge-case, CLI and property-based tests
+│   ├── test_maganghub_kit.py
+│   ├── test_characterization_and_edges.py
+│   └── test_properties.py
 └── web/
     └── index.html                # Offline-first interactive HTML/CSS/JS Engineering Workbench
 ```
@@ -66,7 +68,7 @@ maganghub-readiness-kit/
 
 ## Quick Start & CLI Usage
 
-### 1. Install & Run Automated Unit Tests (`10/10 PASS`)
+### 1. Install & Run Automated Tests
 ```bash
 pip install -e ".[dev]"
 pytest -q

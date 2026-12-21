@@ -495,14 +495,32 @@ class TestChecklistLogbookAndClaimAuditing:
         assert "UNSUPERVISED_HV_SWITCHING" in caplog.text
 
     def test_logbook_exports_keep_user_text_literal(self) -> None:
-        entry = dataclasses.replace(generate_sample_daily_entries()[0],
-                                    uraian_kegiatan=" =2+2", kompetensi_teknis=["<b>Meter</b>"])
+        entry = dataclasses.replace(
+            generate_sample_daily_entries()[0],
+            uraian_kegiatan="<script>alert(1)</script> | *bold* [link]",
+            kompetensi_teknis=["<b>Meter</b>"],
+        )
         row = next(csv.DictReader(io.StringIO(export_logbook_csv([entry]))))
-        assert row["Uraian_Kegiatan"] == "' =2+2"
         assert row["Kompetensi_Teknis_yang_Diterapkan"] == "<b>Meter</b>"
         report = export_logbook_markdown([entry])
+        assert "<script>" not in report
+        assert "&lt;script&gt;" in report
+        assert r"\|" in report
+        assert r"\*bold\*" in report
+        assert r"\[link\]" in report
         assert "<b>" not in report
         assert "&lt;b&gt;Meter&lt;/b&gt;" in report
+
+    @pytest.mark.parametrize(
+        "formula",
+        ["=1+1", "+1+1", "@SUM(A1:A2)", "-1+1", "＝1+1", " \t=1+1"],
+    )
+    def test_logbook_csv_export_prefixes_formula_like_user_text(self, formula: str) -> None:
+        entry = dataclasses.replace(
+            generate_sample_daily_entries()[0], uraian_kegiatan=formula
+        )
+        row = next(csv.DictReader(io.StringIO(export_logbook_csv([entry]))))
+        assert row["Uraian_Kegiatan"] == "'" + formula
 
     def test_markdown_pipe_escaping_and_tmp_path_utf8_exports(self, tmp_path: Path) -> None:
         entry = LogbookEntry(

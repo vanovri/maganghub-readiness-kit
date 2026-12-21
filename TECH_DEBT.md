@@ -1,10 +1,10 @@
 # Technical debt and performance ledger: maganghub-readiness-kit
 
-Reviewed on 2026-11-08 against current source. Locations refer to the unchanged source. Diffs are complete proposals, not applied code. No fresh test run is claimed in this document.
+Reconciled on 2026-12-22 with `hardening-2026-12`. Sections 1 and 2 have been implemented; their original diffs remain below as historical context, not open proposals. Section 3 remains an open proposal. No fresh test run is claimed for that proposal.
 
-## 1. Escape browser logbook values before assigning innerHTML
+## 1. Resolved — Escape browser logbook values before assigning innerHTML
 
-Location: `web/index.html:793-815`. Form text fields flow directly into table markup. The previous proposal declared a helper but never used it. This proposal escapes every interpolated entry field, retaining only the fixed table markup.
+Location: `web/index.html`, `escapeHtmlText()` and `renderLogbook()`. All user-provided text interpolated into the logbook table is HTML-escaped. The current source uses the helper; the diff below is historical.
 
 ```diff
 diff --git a/web/index.html b/web/index.html
@@ -42,11 +42,11 @@ diff --git a/web/index.html b/web/index.html
        });
 ```
 
-Validation: Submit `<img src=x onerror=alert(1)>`, ampersands and quotes in each text field. They must render as text and produce no injected element.
+The existing repository has no browser automation harness, so DOM rendering is not covered by an automated browser test.
 
-## 2. Preserve Markdown table structure for pipes and line breaks
+## 2. Resolved — Preserve Markdown table structure and literal text
 
-Location: `web/index.html:864-866`; compare `src/maganghub_kit/logbook.py:654-656`. Exported activity text can contain pipes and newlines. Normalize CR, CRLF and LF and escape pipe characters before table interpolation.
+Location: `web/index.html`, `markdownCell()`, and `src/maganghub_kit/logbook.py`, `_sanitize_markdown_cell()`. The Markdown exporters collapse line breaks, escape table delimiters and Markdown syntax, and render HTML metacharacters literally. Both CSV exporters prefix formula-like strings. The diff below is historical.
 
 ```diff
 diff --git a/web/index.html b/web/index.html
@@ -65,7 +65,7 @@ diff --git a/web/index.html b/web/index.html
      });
 ```
 
-Validation: Export an entry containing `|V_AB|` and each newline form. Preserve eight table columns and one physical line per entry.
+Python tests cover pipe/newline table geometry and literal HTML/Markdown output. The repository has no browser test harness for the web exporter.
 
 ## 3. Align the browser quality score with the Python rubric
 
