@@ -577,6 +577,10 @@ class TestChecklistLogbookAndClaimAuditing:
         with pytest.raises(ValueError, match="intern_name"):
             compile_weekly_summary([entry], intern_name="   ")
 
+    def test_sample_report_shows_no_literal_backticks(self) -> None:
+        # The export escapes Markdown marks, so a backtick in a sample reaches the reader as a backtick.
+        assert "`" not in export_logbook_markdown(generate_sample_daily_entries("all"))
+
     def test_sample_entries_and_onboarding_validation(self) -> None:
         assert len(generate_sample_daily_entries("Teknik, Perangkat Keras")) == 3
         assert len(generate_sample_daily_entries("Teknik, Perangkat Lunak")) == 2

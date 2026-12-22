@@ -531,11 +531,11 @@ def _build_software_sample_entries() -> list[LogbookEntry]:
                 "Rekayasa Pipeline Telemetri",
             ],
             output_bukti_kerja=(
-                "Modul Python `telemetry_validator.py` beserta 12 unit test (`pytest` 100% pass) dan ekspor otomatis CSV/JSON."
+                "Modul Python telemetry_validator.py beserta 12 unit test (pytest 100% pass) dan ekspor otomatis CSV/JSON."
             ),
             kendala_solusi=(
                 "Kendala: Beberapa paket sensor IoT mengirimkan timestamp dengan zona waktu tidak konsisten (UTC vs WIB). "
-                "Solusi: Menambahkan normalisasi ISO-8601 (`UTC+07:00`) di lapisan ingestion parser."
+                "Solusi: Menambahkan normalisasi ISO-8601 (UTC+07:00) di lapisan ingestion parser."
             ),
             verifikasi_mentor="Disetujui",
             nama_mentor="Budi Santoso, S.Kom., M.Cs. (Senior Software & Automation Lead)",
